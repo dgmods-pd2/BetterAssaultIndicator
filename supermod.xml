@@ -1,0 +1,54 @@
+<?xml version="r176.1"?>
+<mod
+    name = "Better Assault Indicator [DG Fork]"
+    description = "Changes assault banner to your likeness"
+    author = "Dom"
+    contact = "http://steamcommunity.com/profiles/76561198078556212/"
+    version = "r176.1"
+    blt_version = "r176.1"
+    priority = "-10"
+    image = "bai.png"
+    color = "1 0 0"
+>
+    <update provider="meta_file" identifier="BetterAssaultIndicator" meta="https://raw.githubusercontent.com/dgmods-pd2/BetterAssaultIndicator/main/updates/meta.json"/>
+    <hooks script_path="lua/">
+        <!-- Main code -->
+        <pre hook_id="core/lib/utils/coreapp" :script_path="core.lua"/>
+
+        <group hook_id="lib/managers/">
+            <post :hook_id="crimespreemanager" :script_path="CrimeSpreeManager.lua"/>
+
+            <!-- Used for number of enemies in assault-->
+            <post :hook_id="enemymanager" :script_path="EnemyManager.lua" />
+
+            <post :hook_id="group_ai_states/groupaistatebase" :script_path="GroupAIStateBase.lua" />
+            <post :hook_id="group_ai_states/groupaistatebesiege" :script_path="GroupAIStateBesiege.lua" />
+
+            <!-- Also used for overriding HUDAssaultCorner -->
+            <post :hook_id="hudmanagerpd2" :script_path="hudmanagerpd2.lua" />
+            <post :hook_id="hudmanagerpd2" :script_path="animations.lua" />
+
+            <!-- Menu code -->
+            <post :hook_id="menumanager" :script_path="menu.lua" />
+            <post :hook_id="menumanager" :script_path="BAIMenuItems.lua" />
+            <post :hook_id="menu/menunodegui" :script_path="menunodemaingui.lua" />
+
+            <post :hook_id="mission/elementaiglobalevent" :script_path="client/ElementAiGlobalEvent.lua" />
+            <post :hook_id="mission/missionscriptelement" :script_path="client/MissionScriptElement.lua" />
+
+            <!-- Common code for all HUDs (except MUI) -->
+            <post :hook_id="hud/hudassaultcorner" :script_path="HUDAssaultCornerCommon.lua" />
+            <post :hook_id="hud/hudassaultcorner" :script_path="compatibility/hud/hudlist.lua" />
+        </group>
+
+        <post hook_id="lib/states/ingamewaitingforplayers" :script_path="IngameWaitingForPlayers.lua" />
+
+        <post hook_id="lib/setups/gamesetup" :script_path="GameSetup.lua"/>
+
+        <post hook_id="lib/tweak_data/tweakdata" :script_path="TweakData.lua"/>
+    </hooks>
+
+    <assets path="assets/">
+        <file name="guis/textures/pd2_mod_bai/spawns_left.texture [DG Fork]" :path="spawns_left.png" load="startup"/>
+    </assets>
+</mod>
